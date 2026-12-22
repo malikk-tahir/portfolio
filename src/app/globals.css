@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f2f0e8;
+  --color-card: #fbfaf5;
+  --color-ink: #10110f;
+  --color-night: #0a0b09;
+  --color-lime: #c7ff3e;
+  --color-mute: #5f6159;
+  --color-fog: #a3a59c;
+  --color-line: rgb(16 17 15 / 0.14);
+  --color-line-dark: rgb(242 240 232 / 0.16);
+
+  --font-display: var(--font-cabinet), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-satoshi), "Helvetica Neue", Arial, sans-serif;
+
+  /* Fluid type: phone value -> desktop value. */
+  --text-hero: clamp(2.55rem, min(6.6vw, 12.5svh), 6.6rem);
+  --text-title: clamp(2.6rem, 8vw, 7.2rem);
+  --text-subhead: clamp(1.6rem, 3vw, 2.75rem);
+  --text-lead: clamp(1.15rem, 2vw, 1.9rem);
+  --text-copy: clamp(1rem, 1.15vw, 1.1rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { background: var(--color-night); }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-copy);
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-x: clip;
   }
+  ::selection { background: var(--color-ink); color: var(--color-lime); }
+  .on-dark ::selection { background: var(--color-lime); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+  button { cursor: pointer; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility shell { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+@utility display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+@utility lead { font-size: var(--text-lead); line-height: 1.5; letter-spacing: -0.01em; }
+
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  white-space: nowrap;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
+
+/* Hairline between sections with a small plus at each end. */
+@utility seam {
+  position: relative;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 11px;
+    height: 11px;
+    opacity: 0.45;
+    background: linear-gradient(currentColor, currentColor) center / 11px 1px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 1px 11px no-repeat;
+  }
+  &::before { left: clamp(0.4rem, 1.6vw, 1.5rem); }
+  &::after { right: clamp(0.4rem, 1.6vw, 1.5rem); }
+}
+
+/* A glyph that swaps shape in place: every shape shares one grid cell. */
+.glyph-cycle { display: inline-grid; vertical-align: -0.12em; }
+.glyph-cycle > * { grid-area: 1 / 1; }
+.glyph-cycle > :not(:first-child) { visibility: hidden; }
+
+.fade-x { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+
+/* The intro sets these visible; without JavaScript or with reduced motion they are never hidden. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-intro { visibility: hidden; }
+}
+
+/* With reduced motion the moving rows stand still, so they scroll by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  [data-marquee] { overflow-x: auto; }
+  [data-marquee-copy] { display: none !important; }
+}
+
+dialog.menu { max-width: none; max-height: none; width: 100%; height: 100dvh; margin: 0; padding: 0; border: 0; }
+dialog.menu::backdrop { background: transparent; }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }

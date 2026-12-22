@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Next.js, Tailwind CSS and GSAP. Run with `npm run dev`.
 
-First, run the development server:
+## Make it yours
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| What | Where |
+| --- | --- |
+| Email, GitHub, LinkedIn, availability line | `src/data/site.ts` |
+| Projects, demo and repository links | `src/data/projects.ts` |
+| Project screenshots | add to `public/projects/`, then set `image` on the project |
+| Education, internship, dates (`[bracketed]` text is a placeholder) | `src/data/journey.ts` |
+| Skills and their notes | `src/data/skills.ts` |
+| Resume | save as `public/resume.pdf`, then rebuild |
+| Contact form delivery | copy `.env.example` to `.env.local` and set `CONTACT_WEBHOOK_URL` |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Animation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Smooth scrolling:** Lenis, driven by GSAP's ticker (`src/components/SmoothScroll.tsx`).
+- **Pinned horizontal projects:** `src/components/Projects.tsx` (tablet and up; phones stack).
+- **React Bits components:** ScrollVelocity (drift walls), ScrollReveal, ScrollFloat,
+  VariableProximity, CurvedLoop, Magnet, DecryptedText, LogoLoop and Lanyard, all in
+  `src/components/`. Add more with `npx shadcn@latest add @react-bits/<Name>-TS-TW`.
+- **Shared scroll effects:** opt-in data attributes documented in `src/components/ScrollMotion.tsx`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Everything falls back to a static page for visitors who prefer reduced motion.
